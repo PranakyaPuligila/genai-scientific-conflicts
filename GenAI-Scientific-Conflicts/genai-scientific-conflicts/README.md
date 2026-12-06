@@ -1,6 +1,5 @@
-# Assignment 1: Detecting Scientific Conflicts with Prompting
-
-**Course:** Engineering with Generative AI (Winter Semester 2026/27)  
+# Detecting Scientific Conflicts with Prompting
+ 
 **Author:** Pranakya Puligila
 
 ## Directory Structure
