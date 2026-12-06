@@ -1,0 +1,8 @@
+{
+  "pair_id": "puligila-pair1",
+  "strategy": "strategy1_zeroshot",
+  "model": "gemini-4-hydrogen",
+  "conflicting_claim": "Paper A claims that ImageNet-trained CNNs rely predominantly on local shape rather than texture and that Paper B's cue-conflict protocol is methodologically flawed, whereas Paper B claims that ImageNet-trained CNNs are strongly texture-biased.",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Paper A directly challenges Paper B's style-transferred cue-conflict protocol—arguing that it conflates salience with reliance, overloads background textures, entangles features, and biases human choices—and instead uses a feature-suppression framework under which standard ResNet50 retains only 0.276 relative accuracy under local shape suppression versus 0.795 under texture suppression. Conversely, Paper B evaluates CNNs on cue-conflict, silhouette, and edge stimuli and finds that ResNet-50 chooses texture over shape in 77.9% versus 22.1% of cue-conflict decisions (compared to 95.9% shape choices in humans), concluding that ImageNet-trained CNNs are strongly texture-biased. Despite these opposing conclusions driven by differing evaluation protocols, both papers compare ImageNet-trained ResNet-50 against human observers on 16-class ImageNet-derived stimuli and agree that standard CNNs lag behind humans on shape-based recognition while alternative training regimes can increase shape reliance."
+}

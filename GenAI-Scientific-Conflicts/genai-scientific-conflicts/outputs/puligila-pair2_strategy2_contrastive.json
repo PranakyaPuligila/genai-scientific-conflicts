@@ -1,0 +1,8 @@
+{
+  "pair_id": "puligila-pair2",
+  "strategy": "strategy2_contrastive",
+  "model": "gemini-4-hydrogen",
+  "conflicting_claim": "Paper A challenges the claim that Random Forests are the best classifier family overall due to benchmark flaws and non-significant accuracy differences against top nonlinear models, whereas Paper B reports decisive superiority of Random Forests over logistic regression models in civil war onset prediction.",
+  "conflict_type": "baseline_or_metric_mismatch",
+  "explanation": "This disagreement represents a baseline, metric, and scope mismatch rather than a direct result clash. Paper A critiques evaluation flaws across 121 general UCI datasets—including test-set tuning in 102 datasets, non-independent 4-fold splits, and biased omission of failed runs—and compares mean accuracy across 179 classifiers, showing elm_kernel_matlab (81.84%) ahead of rf_caret (81.78%) and no statistically significant edge for parRF_t over svm_C across 119 shared datasets (p=0.834 paired t-test, p=0.8 Wilcoxon). Conversely, Paper B uses 10-fold cross-validation with downsampling and out-of-sample forecasting (2001-2014 Africa and Middle East data) on highly imbalanced civil war data (N=7,141, ~1:100 onset ratio) to evaluate Random Forests solely against classic, Firth, and L1-regularized logistic regressions via ROC AUC, F1, and separation plots. Because Paper B demonstrates gains over linear logistic baselines in a rare-events domain (0.91 vs. 0.77-0.82 CV AUC; 0.60 vs. 0.40-0.55 out-of-sample AUC; 9 of 20 onsets vs. none), its findings do not contradict Paper A's conclusion that Random Forests lack a significant accuracy advantage over top SVM or neural models on broad benchmarks."
+}

@@ -1,0 +1,23 @@
+{
+  "pair_id": "puligila-pair1",
+  "domain": "Computer Vision / Deep Learning & Visual Perception",
+  "paper_a": {
+    "title": "ImageNet-trained CNNs are not biased towards texture: Revisiting feature reliance through controlled suppression",
+    "authors": ["Tom Burgert", "Oliver Stoll", "Paolo Rota", "Begüm Demir"],
+    "year": 2026,
+    "venue_or_source": "NeurIPS 2025 / arXiv:2509.20234v5 [cs.CV]",
+    "url_or_id": "https://github.com/tomburgert/feature-reliance"
+  },
+  "paper_b": {
+    "title": "ImageNet-trained CNNs are biased towards texture; increasing shape bias improves accuracy and robustness",
+    "authors": ["Robert Geirhos", "Patricia Rubisch", "Claudio Michaelis", "Matthias Bethge", "Felix A. Wichmann", "Wieland Brendel"],
+    "year": 2019,
+    "venue_or_source": "ICLR 2019 / arXiv:1811.12231v3 [cs.CV]",
+    "url_or_id": "https://github.com/rgeirhos/texture-vs-shape"
+  },
+  "conflicting_claim": "Standard ImageNet-trained CNNs are biased toward texture rather than shape (Geirhos et al., 2019) versus standard ImageNet-trained CNNs are not inherently biased toward texture and instead rely predominantly on local shape cues (Burgert et al., 2026).",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Section 3 & Fig. 2 argue cue-conflict stimuli entangle features, overload background texture, and bias human responses via shape icons. Section 4.1 & Table 2 evaluate suppression metrics on 800 ImageNet validation images (Bilateral Filter Param A: Texture 0.521, Shape 0.796; Patch Shuffle Param F grid=6: Texture 1.000, Shape 0.176). Section 5.1, Fig. 3 & Table 3 show ResNet50-standard relative accuracy drops to 0.276 under Patch Shuffle (grid=6) vs. 0.795 under Bilateral Filter, while humans retain 0.763 and 0.979; modern training (ResNet50-sota: 0.618, ConvNeXtV2: 0.647) and CLIP ViT (0.758) raise local shape retention, and Section 5.2 & Figs. 4-5 show domain shifts across CV, MedMNIST-v2, and remote sensing.",
+  "evidence_b": "Sections 2.1-2.2, 3.1 & Fig. 4 report that across 9 psychophysical experiments (48,560 trials, 97 observers) and 1,280 cue-conflict stimuli, humans choose the shape category in 95.9% of correct cue-conflict decisions whereas CNNs favor texture (ResNet-50: 77.9% texture vs. 22.1% shape; VGG-16: 82.8% vs. 17.2%). Section 2.2, 3.1 & Fig. 2 show ResNet-50 drops to 54% on silhouettes and 18% on Canny edges vs. 75% and 87% for humans. Sections 2.3, 3.2-3.3, Tables 1-2, 5 & Figs. 5-6 show Stylized-ImageNet training shifts ResNet-50 cue-conflict shape choice from 22% to 81%, and Shape-ResNet improves ImageNet top-1 accuracy (76.72% vs. 76.13%), VOC/COCO mAP50, and ImageNet-C corruption error (69.3 vs. 76.7).",
+  "explanation": "Geirhos et al. (2019) conclude that ImageNet-trained CNNs have a strong texture bias because they favor texture classes on cue-conflict images and underperform humans on silhouettes and edges. Burgert et al. (2026) contend that cue-conflict evaluation introduces methodological confounds—such as background texture overloading and shape-icon response bias—and show under controlled feature suppression that standard CNNs lose far more accuracy from local shape disruption than texture smoothing. Both studies agree that training regimes shape feature reliance and that shifting representations toward shape or broader cues can improve robustness and transfer performance."
+}

@@ -1,0 +1,23 @@
+{
+  "pair_id": "puligila-pair2",
+  "domain": "Machine Learning & Quantitative Political Methodology",
+  "paper_a": {
+    "title": "Are Random Forests Truly the Best Classifiers?",
+    "authors": ["Michael Wainberg", "Babak Alipanahi", "Brendan J. Frey"],
+    "year": 2016,
+    "venue_or_source": "Journal of Machine Learning Research, 17(1-5)",
+    "url_or_id": "Are Random Forests Truly the Best Classifiers set 3 paper 3.pdf"
+  },
+  "paper_b": {
+    "title": "Comparing Random Forest with Logistic Regression for Predicting Class-Imbalanced Civil War Onset Data",
+    "authors": ["David Muchlinski", "David Siroky", "Jingrui He", "Matthew Kocher"],
+    "year": 2015,
+    "venue_or_source": "Political Analysis (Advance Access Oct 22, 2015, pp. 1-17)",
+    "url_or_id": "doi:10.1093/pan/mpv024"
+  },
+  "conflicting_claim": "Claims that Random Forests are superior classifiers are undermined by benchmark leakage, unequal error exclusion, and non-significant test results (Wainberg et al., 2016) versus Random Forests substantially outperform logistic regression models on class-imbalanced civil war onset prediction (Muchlinski et al., 2015).",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Section 1 (pp. 1-2) argues Fernández-Delgado et al. (2014) use half the test set for hyperparameter tuning on 102 of 121 UCI datasets and use non-independent 4-fold test sets (e.g., on trains, test indices {2,9}, {4,9}, {4,9}, {4,7} over-weight indices 4 and 9). Section 1 & Table 1 (pp. 2-3) show restricting top-8 classifiers to shared error-free benchmarks puts elm_kernel_matlab first (81.84% corrected vs. 81.96% original, 7 failed) ahead of rf_caret (81.78%) and parRF_caret (81.32%). Section 2 & Tables 2-3 (pp. 2-5) show normality is rejected across all 10 top-10 comparisons (chi-square p from 1e-29 to 6e-10) and paired t-test / Wilcoxon tests show non-significant differences for top rivals (e.g., parRF_t vs. svm_C across 119 datasets: mean diff ~0.007, p=0.834 / Wilcoxon p=0.8).",
+  "evidence_b": "Sections 3-4 (pp. 3-10) evaluate Civil War Data (1945-2000; N=7,141 country-years, 88 predictors, ~1:100 onset ratio) with cross-validation and downsampling, reporting Random Forest ROC AUC of 0.91 vs. 0.77-0.82 for Fearon & Laitin (2003), Collier & Hoeffler (2004), and Hegre & Sambanis (2006) logistic models (Fig. 2), fewer false negatives in separation plots (Fig. 1), and higher F1 across training ratios 0.2-0.8 (Fig. 3). Section 4 & Table 1 (pp. 10, 12) report out-of-sample 2001-2014 Africa/Middle East predictions (737 observations, 21 onsets) where Random Forest predicts 9 of 20 onsets at threshold 0.50 vs. 0 for logistic models (AUC 0.60 in Footnote 10). Section 5 & Figs. 4-5 (pp. 11-14) use Gini importance and partial dependence to show nonlinear effects.",
+  "explanation": "Wainberg et al. (2016) critique a large multi-classifier benchmark study, arguing that test-set tuning leakage, non-independent cross-validation folds, unequal error exclusion, and statistical test issues weaken claims that Random Forests outperform support vector machines and neural networks. Conversely, Muchlinski et al. (2015) evaluate Random Forests on class-imbalanced civil war onset data (~1:100 ratio) and report strong gains over logistic regression in cross-validated ROC AUC, F1 scores, and out-of-sample onset detection. Rather than a direct empirical contradiction on the same benchmark, the pair highlights a methodological tension over how predictive superiority is evaluated and established across domains."
+}

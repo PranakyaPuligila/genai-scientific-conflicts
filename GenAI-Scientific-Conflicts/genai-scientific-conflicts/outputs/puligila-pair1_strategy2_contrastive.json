@@ -1,0 +1,8 @@
+{
+  "pair_id": "puligila-pair1",
+  "strategy": "strategy2_contrastive",
+  "model": "gemini-4-hydrogen",
+  "conflicting_claim": "Paper A concludes that ImageNet-trained CNNs rely predominantly on local shape rather than being inherently texture-biased, whereas Paper B concludes that ImageNet-trained CNNs are strongly texture-biased.",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "The disagreement reflects a methodological mismatch in how cue reliance is measured rather than a direct result clash on identical tests: Paper B evaluates texture versus shape bias using style-transferred cue-conflict stimuli, silhouettes, and edges (where ResNet-50 selects texture in 77.9% of cue-conflict trials vs. 95.9% shape for humans), whereas Paper A argues that cue-conflict style transfer entangles features and conflates salience with reliance, proposing a feature-suppression protocol instead (where ResNet-50 retains 0.276 relative accuracy under local shape suppression vs. 0.795 under bilateral texture filtering). Furthermore, Paper A extends evaluation across 16-class ImageNet-derived stimuli and medical imaging and remote sensing domains to measure local-shape versus texture ablation, while Paper B focuses on global silhouette, edge, and stylized cue-conflict recognition. Despite their opposing conclusions regarding standard ImageNet-trained CNNs, both studies share common ground in finding that humans retain shape information more robustly than standard ResNet-50 and that altered training regimes—such as Stylized-ImageNet in Paper B or modern recipes and CLIP pretraining in Paper A—substantially increase shape reliance."
+}

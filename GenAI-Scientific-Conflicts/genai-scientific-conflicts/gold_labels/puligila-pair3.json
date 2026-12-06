@@ -1,0 +1,23 @@
+{
+  "pair_id": "puligila-pair3",
+  "domain": "Machine Learning / Classification Algorithms & Model Evaluation",
+  "paper_a": {
+    "title": "Comparing Random Forest with Logistic Regression for Predicting Class-Imbalanced Civil War Onset Data: A Comment",
+    "authors": ["Yu Wang"],
+    "year": 2019,
+    "venue_or_source": "Political Analysis, Vol. 27, pp. 107-110 (published online 2018)",
+    "url_or_id": "doi:10.1017/pan.2018.40"
+  },
+  "paper_b": {
+    "title": "Do we Need Hundreds of Classifiers to Solve Real World Classification Problems?",
+    "authors": ["Manuel Fernández-Delgado", "Eva Cernadas", "Senén Barro", "Dinani Amorim"],
+    "year": 2014,
+    "venue_or_source": "Journal of Machine Learning Research, Vol. 15, pp. 3133-3181",
+    "url_or_id": "Do We Need Hundreds of Classifiers to Solve Real World Classification Problems set 3 paper 3.pdf"
+  },
+  "conflicting_claim": "Evaluating Random Forests on full training data rather than cross-validation inflates ROC AUC (0.97 vs. 0.91) and hides missed civil war onsets while boosting reaches 0.94 ROC AUC (Wang, 2019) versus Random Forest implementations (parRF_t and rf_t) rank first and second overall across 179 classifiers and 121 datasets (Fernández-Delgado et al., 2014).",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Sections 1-2 show Muchlinski et al.'s reproduced ROC curve (Fig. 1, dot-dash curve) has AUC 0.97 from full-dataset training after tuning rather than the reported 0.91 CV AUC. Section 3 & Figs. 2-3 show CV models miss more conflicts (higher Type II errors) with a 33.6% mean predicted onset probability on 7,140 observations (116 onsets, 1.6%), and Footnote 3 notes out-of-sample predictions sampled training probabilities rather than using independent predictors. Section 4, Fig. 4 & Footnote 4 report AdaBoosted trees (50 trees, max depth 2) and gradient boosted trees (150 trees, max depth 1) reach 0.94 ROC AUC (and PR-AUC 0.32 and 0.36 vs. 0.14 for random forest).",
+  "evidence_b": "Sections 2.1-2.2 & 3 benchmark 179 classifiers across 17 families on 121 datasets (21,659 pairs, 241,637 tuning trials, 449 error cases) using a 50/50 tuning split and 4-fold cross-validation evaluated via accuracy, Cohen's kappa, PAMA, P95, and PMA rather than ROC AUC. Sections 3.1-3.2 & Tables 3-5 report parRF_t (#1 Friedman rank 32.9, 82.0% accuracy, 94.1% PMA) and rf_t (#2 rank 33.1, 82.3% accuracy, 93.6% PMA) ahead of svm_C (rank 36.8, 81.8% accuracy), C5.0_t (rank 42.9), and adaboost_R (rank 57.6). Section 3.4 & Table 9 note avNNet_t leads two-class Friedman rank (36.2, 95.0% PMA) and svmRadialCost_t leads P95 (78.2%).",
+  "explanation": "Wang (2019) shows that evaluating civil war onset Random Forests on full training data rather than cross-validation inflates ROC AUC from 0.91 to 0.97 and masks missed conflicts, while reporting that boosting models reach 0.94 ROC AUC. In contrast, Fernández-Delgado et al. (2014) benchmark 179 classifiers across 121 datasets using a 50/50 tuning split and 4-fold cross-validation on accuracy and relative-to-best metrics, finding that random forest models (parRF_t and rf_t) rank first and second overall. Thus, the two works diverge in validation methodology, evaluation metrics, and conclusions on top-performing classifier families."
+}

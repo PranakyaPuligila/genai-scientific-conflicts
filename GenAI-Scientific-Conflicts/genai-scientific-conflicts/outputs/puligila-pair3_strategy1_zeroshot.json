@@ -1,0 +1,8 @@
+{
+  "pair_id": "puligila-pair3",
+  "strategy": "strategy1_zeroshot",
+  "model": "gemini-4-hydrogen",
+  "conflicting_claim": "Paper B finds that random forest classifiers rank first and second overall and outperform AdaBoost across 121 datasets, whereas Paper A finds that AdaBoosted and gradient boosted trees outperform random forest on class-imbalanced civil war onset data.",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A and Paper B report opposing empirical rankings for random forest versus boosting algorithms. Across 121 benchmark datasets, Paper B finds that random forest variants (parRF_t and rf_t) rank first and second overall (82.0% and 82.3% average accuracy), substantially outperforming adaboost_R (rank 57.6, 79.1% accuracy), although avNNet_t leads on two-class datasets. In contrast, on a severely class-imbalanced civil war onset dataset (1.6% positive cases), Paper A shows that AdaBoosted and gradient boosted trees each achieve a 0.94 ROC AUC and Precision-Recall AUCs of 0.32 and 0.36, outperforming cross-validated random forest (0.91 ROC AUC and 0.14 Precision-Recall AUC). Both studies share common ground in using cross-validation for model evaluation (tenfold in Paper A and 4-fold in Paper B), even as differences in dataset imbalance and evaluation metrics coincide with opposite conclusions about random forest versus AdaBoost superiority."
+}
